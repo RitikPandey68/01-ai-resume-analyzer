@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeAI Pro — Enterprise ATS & Resume Analyzer</title>
+  <meta name="description" content="Enterprise-grade ATS Resume Analyzer powered by AI. Get ATS scores, JD match reports, selection probability, and professional improvement suggestions like Taleo, Workday & Oracle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon"><i class="fas fa-brain"></i></div>
+        <span class="brand-name">ResumeAI <span class="brand-pro">Pro</span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#analyzer" class="nav-link">Analyzer</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#pricing" class="nav-link">Pricing</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-nav-login" id="loginBtn">Sign In</button>
+        <button class="btn-nav-cta" id="getStartedBtn">Get Started Free</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-badge">
+        <i class="fas fa-shield-halved"></i>
+        <span>Enterprise-Grade ATS • Trusted by 50,000+ professionals</span>
+      </div>
+      <h1 class="hero-title">
+        Beat ATS Systems with<br />
+        <span class="gradient-text">AI-Powered Resume Analysis</span>
+      </h1>
+      <p class="hero-subtitle">
+        Get instant enterprise-level ATS scoring like Taleo, Workday & Oracle. Match your resume against job descriptions, discover skill gaps, and know your exact selection probability — all in seconds.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">98%</span>
+          <span class="stat-label">ATS Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">3x</span>
+          <span class="stat-label">Interview Rate</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">50K+</span>
+          <span class="stat-label">Resumes Analyzed</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="scrollToAnalyzer()">
+          <i class="fas fa-rocket"></i> Analyze My Resume Free
+        </button>
+        <button class="btn-hero-secondary">
+          <i class="fas fa-play-circle"></i> Watch Demo
+        </button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="score-card floating">
+        <div class="score-label">ATS Score</div>
+        <div class="score-ring-container">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#scoreGrad)" stroke-width="10"
+              stroke-dasharray="314" stroke-dashoffset="56" stroke-linecap="round"
+              transform="rotate(-90 60 60)" class="score-circle"/>
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-value">82</div>
+        </div>
+        <div class="score-status excellent">Excellent Match</div>
+      </div>
+      <div class="match-card floating-delay">
+        <div class="match-title"><i class="fas fa-bullseye"></i> JD Match</div>
+        <div class="match-bars">
+          <div class="match-bar-item">
+            <span>Skills</span>
+            <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+            <span>88%</span>
+          </div>
+          <div class="match-bar-item">
+            <span>Experience</span>
+            <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+            <span>75%</span>
+          </div>
+          <div class="match-bar-item">
+            <span>Keywords</span>
+            <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+            <span>92%</span>
+          </div>
+        </div>
+      </div>
+      <div class="selection-card floating-delay2">
+        <div class="sel-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="sel-text">
+          <div class="sel-label">Selection Probability</div>
+          <div class="sel-value">73%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ANALYZER SECTION ==================== -->
+  <section class="analyzer-section" id="analyzer">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">🔍 AI Analyzer</div>
+        <h2 class="section-title">Analyze Your Resume Now</h2>
+        <p class="section-subtitle">Upload your resume and paste a job description for enterprise-level analysis</p>
+      </div>
+
+      <div class="analyzer-grid">
+        <!-- Upload Panel -->
+        <div class="upload-panel glass-card">
+          <h3 class="panel-title"><i class="fas fa-file-arrow-up"></i> Upload Resume</h3>
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon-wrap">
+              <i class="fas fa-cloud-arrow-up"></i>
+            </div>
+            <p class="upload-text">Drag & drop your resume here</p>
+            <p class="upload-sub">Supports PDF, DOCX, TXT (Max 10MB)</p>
+            <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+              <i class="fas fa-folder-open"></i> Browse Files
+            </button>
+            <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.txt" hidden />
+          </div>
+          <div class="file-preview" id="filePreview" style="display:none">
+            <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+            <div class="file-info">
+              <span class="file-name" id="fileName">resume.pdf</span>
+              <span class="file-size" id="fileSize">245 KB</span>
+            </div>
+            <button class="btn-remove" onclick="removeFile()"><i class="fas fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <!-- JD Panel -->
+        <div class="jd-panel glass-card">
+          <h3 class="panel-title"><i class="fas fa-briefcase"></i> Job Description (Optional)</h3>
+          <div class="jd-input-area">
+            <textarea id="jdInput" class="jd-textarea" placeholder="Paste the job description here for detailed JD-match analysis, selection probability, and role-specific scoring...
+
+Example:
+We are looking for a Senior Java Developer with 5+ years experience in Spring Boot, Microservices, Kubernetes, and AWS. Experience with React is a plus..."></textarea>
+            <div class="jd-templates">
+              <span class="jd-template-label">Quick templates:</span>
+              <button class="jd-template-btn" onclick="loadTemplate('java')">Java Dev</button>
+              <button class="jd-template-btn" onclick="loadTemplate('python')">Python Dev</button>
+              <button class="jd-template-btn" onclick="loadTemplate('data')">Data Science</button>
+              <button class="jd-template-btn" onclick="loadTemplate('fullstack')">Full Stack</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analysis Options -->
+        <div class="options-panel glass-card">
+          <h3 class="panel-title"><i class="fas fa-sliders"></i> Analysis Settings</h3>
+          <div class="options-grid">
+            <label class="option-toggle">
+              <input type="checkbox" id="opt-ats" checked />
+              <div class="toggle-track"><div class="toggle-thumb"></div></div>
+              <span>ATS Score Analysis</span>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" id="opt-jd" checked />
+              <div class="toggle-track"><div class="toggle-thumb"></div></div>
+              <span>JD Match Report</span>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" id="opt-grammar" checked />
+              <div class="toggle-track"><div class="toggle-thumb"></div></div>
+              <span>Grammar & Readability</span>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" id="opt-skills" checked />
+              <div class="toggle-track"><div class="toggle-thumb"></div></div>
+              <span>Skill Gap Detection</span>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" id="opt-prob" checked />
+              <div class="toggle-track"><div class="toggle-thumb"></div></div>
+              <span>Selection Probability</span>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" id="opt-improve" checked />
+              <div class="toggle-track"><div class="toggle-thumb"></div></div>
+              <span>Improvement Suggestions</span>
+            </label>
+          </div>
+          <div class="industry-select-wrap">
+            <label class="form-label">Industry / Role Type</label>
+            <select class="industry-select" id="industrySelect">
+              <option value="auto">Auto Detect</option>
+              <option value="software">Software Engineering</option>
+              <option value="data">Data Science / ML / AI</option>
+              <option value="product">Product Management</option>
+              <option value="design">UI/UX Design</option>
+              <option value="marketing">Marketing & Growth</option>
+              <option value="finance">Finance & Accounting</option>
+              <option value="hr">Human Resources</option>
+              <option value="operations">Operations</option>
+            </select>
+          </div>
+          <button class="btn-analyze" id="analyzeBtn" onclick="startAnalysis()">
+            <i class="fas fa-brain"></i>
+            <span>Analyze Resume</span>
+            <div class="btn-shimmer"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESULTS SECTION ==================== -->
+  <section class="results-section" id="resultsSection" style="display:none">
+    <div class="section-container">
+      <div class="results-header">
+        <h2 class="section-title">Analysis Complete <span class="checkmark">✓</span></h2>
+        <div class="result-actions">
+          <button class="btn-action" onclick="downloadReport()"><i class="fas fa-download"></i> Download PDF Report</button>
+          <button class="btn-action-outline" onclick="copyReport()"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+      </div>
+
+      <!-- Score Overview -->
+      <div class="score-overview-grid">
+        <!-- ATS Score -->
+        <div class="score-overview-card glass-card" id="atsScoreCard">
+          <div class="ov-label">Overall ATS Score</div>
+          <div class="big-score-ring">
+            <svg viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="65" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>
+              <circle cx="80" cy="80" r="65" fill="none" stroke="url(#atsGrad)" stroke-width="12"
+                stroke-dasharray="408" stroke-dashoffset="400" stroke-linecap="round"
+                transform="rotate(-90 80 80)" class="ats-circle-animate" id="atsCircle"/>
+              <defs>
+                <linearGradient id="atsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#a855f7"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="big-score-value" id="atsScoreValue">--</div>
+            <div class="big-score-sub">/100</div>
+          </div>
+          <div class="score-grade" id="atsGrade">—</div>
+        </div>
+
+        <!-- JD Match -->
+        <div class="score-overview-card glass-card" id="jdMatchCard">
+          <div class="ov-label">JD Match Score</div>
+          <div class="big-score-ring">
+            <svg viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="65" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>
+              <circle cx="80" cy="80" r="65" fill="none" stroke="url(#jdGrad)" stroke-width="12"
+                stroke-dasharray="408" stroke-dashoffset="400" stroke-linecap="round"
+                transform="rotate(-90 80 80)" id="jdCircle"/>
+              <defs>
+                <linearGradient id="jdGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#06b6d4"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="big-score-value" id="jdScoreValue">--</div>
+            <div class="big-score-sub">%</div>
+          </div>
+          <div class="score-grade" id="jdGrade">—</div>
+        </div>
+
+        <!-- Selection Probability -->
+        <div class="score-overview-card glass-card selection-card-big" id="selectionCard">
+          <div class="ov-label">Selection Probability</div>
+          <div class="big-score-ring">
+            <svg viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="65" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>
+              <circle cx="80" cy="80" r="65" fill="none" stroke="url(#selGrad)" stroke-width="12"
+                stroke-dasharray="408" stroke-dashoffset="400" stroke-linecap="round"
+                transform="rotate(-90 80 80)" id="selCircle"/>
+              <defs>
+                <linearGradient id="selGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981"/>
+                  <stop offset="100%" stop-color="#059669"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="big-score-value" id="selValue">--</div>
+            <div class="big-score-sub">%</div>
+          </div>
+          <div class="score-grade" id="selGrade">—</div>
+        </div>
+      </div>
+
+      <!-- Detailed Results Tabs -->
+      <div class="result-tabs glass-card">
+        <div class="tab-buttons">
+          <button class="tab-btn active" onclick="showTab('ats-detail')"><i class="fas fa-gauge-high"></i> ATS Analysis</button>
+          <button class="tab-btn" onclick="showTab('jd-match')"><i class="fas fa-bullseye"></i> JD Match</button>
+          <button class="tab-btn" onclick="showTab('keywords')"><i class="fas fa-key"></i> Keywords</button>
+          <button class="tab-btn" onclick="showTab('skills-gap')"><i class="fas fa-puzzle-piece"></i> Skill Gap</button>
+          <button class="tab-btn" onclick="showTab('suggestions')"><i class="fas fa-wand-magic-sparkles"></i> Suggestions</button>
+          <button class="tab-btn" onclick="showTab('grammar')"><i class="fas fa-spell-check"></i> Grammar</button>
+        </div>
+
+        <div class="tab-content" id="ats-detail">
+          <div class="ats-breakdown">
+            <h3>ATS Score Breakdown</h3>
+            <div class="breakdown-grid" id="atsBreakdown"></div>
+          </div>
+        </div>
+
+        <div class="tab-content hidden" id="jd-match">
+          <div class="jd-breakdown">
+            <h3>Job Description Match Analysis</h3>
+            <div class="jd-match-grid" id="jdMatchGrid"></div>
+            <div class="match-summary" id="matchSummary"></div>
+          </div>
+        </div>
+
+        <div class="tab-content hidden" id="keywords">
+          <div class="keywords-section">
+            <h3>Keyword Analysis</h3>
+            <div class="keyword-groups" id="keywordGroups"></div>
+          </div>
+        </div>
+
+        <div class="tab-content hidden" id="skills-gap">
+          <div class="skills-section">
+            <h3>Skill Gap Analysis</h3>
+            <div class="skills-grid" id="skillsGrid"></div>
+          </div>
+        </div>
+
+        <div class="tab-content hidden" id="suggestions">
+          <div class="suggestions-section">
+            <h3>AI-Powered Improvement Suggestions</h3>
+            <div class="suggestions-list" id="suggestionsList"></div>
+          </div>
+        </div>
+
+        <div class="tab-content hidden" id="grammar">
+          <div class="grammar-section">
+            <h3>Grammar & Readability Report</h3>
+            <div class="grammar-grid" id="grammarGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOADING OVERLAY ==================== -->
+  <div class="loading-overlay" id="loadingOverlay" style="display:none">
+    <div class="loading-card">
+      <div class="loading-brain">
+        <i class="fas fa-brain"></i>
+        <div class="brain-rings">
+          <div class="brain-ring r1"></div>
+          <div class="brain-ring r2"></div>
+          <div class="brain-ring r3"></div>
+        </div>
+      </div>
+      <h3 class="loading-title">AI Analyzing Your Resume</h3>
+      <div class="loading-steps" id="loadingSteps">
+        <div class="loading-step active" id="step1">
+          <div class="step-dot"></div>
+          <span>Parsing resume structure...</span>
+        </div>
+        <div class="loading-step" id="step2">
+          <div class="step-dot"></div>
+          <span>Running ATS simulation...</span>
+        </div>
+        <div class="loading-step" id="step3">
+          <div class="step-dot"></div>
+          <span>Analyzing keywords & skills...</span>
+        </div>
+        <div class="loading-step" id="step4">
+          <div class="step-dot"></div>
+          <span>Matching against JD...</span>
+        </div>
+        <div class="loading-step" id="step5">
+          <div class="step-dot"></div>
+          <span>Calculating selection probability...</span>
+        </div>
+        <div class="loading-step" id="step6">
+          <div class="step-dot"></div>
+          <span>Generating improvement report...</span>
+        </div>
+      </div>
+      <div class="loading-progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="loading-pct" id="loadingPct">0%</div>
+    </div>
+  </div>
+
+  <!-- ==================== FEATURES SECTION ==================== -->
+  <section class="features-section" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">⚡ Features</div>
+        <h2 class="section-title">Enterprise-Level Intelligence</h2>
+        <p class="section-subtitle">Powered by the same AI logic used by Fortune 500 ATS systems</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass-card">
+          <div class="feature-icon purple"><i class="fas fa-gauge-high"></i></div>
+          <h3>ATS Score Engine</h3>
+          <p>Multi-dimensional ATS scoring that simulates Taleo, Workday, iCIMS & Oracle HCM scoring algorithms with 98% accuracy.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon blue"><i class="fas fa-bullseye"></i></div>
+          <h3>JD Match Analysis</h3>
+          <p>Compare your resume against job descriptions section-by-section. Get skill match%, experience match%, and keyword density scores.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon green"><i class="fas fa-chart-line"></i></div>
+          <h3>Selection Probability</h3>
+          <p>AI-calculated selection chance with reasoning. Know exactly why you might get selected or rejected before applying.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon orange"><i class="fas fa-key"></i></div>
+          <h3>Keyword Intelligence</h3>
+          <p>Detect missing keywords, overused terms, and industry-specific jargon. Understand what ATS bots are searching for.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon pink"><i class="fas fa-puzzle-piece"></i></div>
+          <h3>Skill Gap Radar</h3>
+          <p>Identify exactly which skills you're missing for the role. Get personalized learning paths and course recommendations.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon cyan"><i class="fas fa-wand-magic-sparkles"></i></div>
+          <h3>Smart Suggestions</h3>
+          <p>Get AI-powered rewrite suggestions for bullet points, summary, and experience descriptions to maximize impact.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon yellow"><i class="fas fa-spell-check"></i></div>
+          <h3>Grammar & Readability</h3>
+          <p>Advanced NLP grammar analysis, Flesch readability score, passive voice detection, and professional tone checker.</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon red"><i class="fas fa-file-pdf"></i></div>
+          <h3>PDF Report Export</h3>
+          <p>Download a detailed, branded PDF report with all scores, suggestions, and improvement roadmap to share with mentors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOW IT WORKS ==================== -->
+  <section class="how-section" id="how-it-works">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">🔄 Process</div>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">4 simple steps to a perfect resume</p>
+      </div>
+      <div class="steps-timeline">
+        <div class="step-item">
+          <div class="step-number">01</div>
+          <div class="step-content glass-card">
+            <div class="step-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+            <h3>Upload Resume</h3>
+            <p>Upload your resume in PDF, DOCX, or TXT format. Our parser extracts all sections with 99% accuracy.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-number">02</div>
+          <div class="step-content glass-card">
+            <div class="step-icon"><i class="fas fa-paste"></i></div>
+            <h3>Paste Job Description</h3>
+            <p>Paste the job description you're targeting. Our AI extracts requirements, skills, and preferences automatically.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-number">03</div>
+          <div class="step-content glass-card">
+            <div class="step-icon"><i class="fas fa-brain"></i></div>
+            <h3>AI Analysis</h3>
+            <p>Our multi-layer AI engine runs ATS simulation, NLP keyword extraction, semantic matching, and probability calculation.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-number">04</div>
+          <div class="step-content glass-card">
+            <div class="step-icon"><i class="fas fa-chart-bar"></i></div>
+            <h3>Get Your Report</h3>
+            <p>Receive a comprehensive report with scores, gap analysis, keyword suggestions, and an optimized resume roadmap.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING ==================== -->
+  <section class="pricing-section" id="pricing">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">💎 Pricing</div>
+        <h2 class="section-title">Simple, Transparent Pricing</h2>
+        <p class="section-subtitle">Start free, upgrade when you're ready</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card glass-card">
+          <div class="plan-badge free">Free</div>
+          <div class="plan-price"><span class="price-amount">₹0</span><span class="price-period">/month</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> 3 resume analyses/month</li>
+            <li><i class="fas fa-check"></i> Basic ATS score</li>
+            <li><i class="fas fa-check"></i> Keyword analysis</li>
+            <li><i class="fas fa-xmark disabled"></i> JD match report</li>
+            <li><i class="fas fa-xmark disabled"></i> Selection probability</li>
+            <li><i class="fas fa-xmark disabled"></i> PDF report export</li>
+          </ul>
+          <button class="btn-plan">Get Started Free</button>
+        </div>
+        <div class="pricing-card glass-card popular">
+          <div class="popular-tag">Most Popular</div>
+          <div class="plan-badge pro">Pro</div>
+          <div class="plan-price"><span class="price-amount">₹499</span><span class="price-period">/month</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Unlimited analyses</li>
+            <li><i class="fas fa-check"></i> Advanced ATS score</li>
+            <li><i class="fas fa-check"></i> JD match report</li>
+            <li><i class="fas fa-check"></i> Selection probability</li>
+            <li><i class="fas fa-check"></i> Skill gap analysis</li>
+            <li><i class="fas fa-check"></i> PDF report export</li>
+          </ul>
+          <button class="btn-plan btn-plan-pro">Start Pro Trial</button>
+        </div>
+        <div class="pricing-card glass-card">
+          <div class="plan-badge enterprise">Enterprise</div>
+          <div class="plan-price"><span class="price-amount">Custom</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Everything in Pro</li>
+            <li><i class="fas fa-check"></i> Bulk resume analysis</li>
+            <li><i class="fas fa-check"></i> HR dashboard</li>
+            <li><i class="fas fa-check"></i> API access</li>
+            <li><i class="fas fa-check"></i> SSO integration</li>
+            <li><i class="fas fa-check"></i> Custom ATS templates</li>
+          </ul>
+          <button class="btn-plan">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="contact-section" id="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">📬 Contact</div>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Questions? We're here to help you land your dream job</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info glass-card">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">support@resumeaipro.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-val">+91 98765 43210</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <div class="contact-label">Office</div>
+              <div class="contact-val">Bengaluru, Karnataka, India</div>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-btn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="contact-form glass-card">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="Ritik Pandey" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="ritik@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-input" placeholder="How can we help?" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input form-textarea" placeholder="Tell us about your query..."></textarea>
+          </div>
+          <button class="btn-send"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="nav-brand">
+          <div class="brand-icon"><i class="fas fa-brain"></i></div>
+          <span class="brand-name">ResumeAI <span class="brand-pro">Pro</span></span>
+        </div>
+        <p>Enterprise-grade ATS resume analysis powered by cutting-edge AI. Helping professionals land their dream jobs.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#analyzer">Resume Analyzer</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#">API Docs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ResumeAI Pro. All rights reserved. Built with ❤️ for job seekers.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div class="modal-overlay" id="authModal" style="display:none">
+    <div class="auth-modal glass-card">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+      <div class="auth-logo"><i class="fas fa-brain"></i> ResumeAI Pro</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTabBtn" onclick="switchAuth('login')">Sign In</button>
+        <button class="auth-tab" id="signupTabBtn" onclick="switchAuth('signup')">Sign Up</button>
+      </div>
+      <div id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="••••••••" />
+        </div>
+        <button class="btn-send" style="width:100%;margin-top:1rem">Sign In</button>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="btn-google"><img src="https://www.google.com/favicon.ico" alt="Google" width="18" /> Continue with Google</button>
+      </div>
+      <div id="signupForm" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="Ritik Pandey" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="••••••••" />
+        </div>
+        <button class="btn-send" style="width:100%;margin-top:1rem">Create Account</button>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="btn-google"><img src="https://www.google.com/favicon.ico" alt="Google" width="18" /> Continue with Google</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
